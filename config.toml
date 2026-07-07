@@ -1,4 +1,4 @@
-baseURL = "https://truongan204.github.io/FCAJ/"
+baseURL = "https://quangminh10102004.github.io/FCAJ/"
 relativeURLs = true
 canonifyURLs = true
 defaultContentLanguage = "en"
@@ -16,7 +16,7 @@ home = [ "HTML", "RSS", "JSON"]
   # Git hub repo link
   editURL = ""
   description = ""
-  author = "trinhtruongan2004@gmail.com"
+  author = "quangminh10102004@gmail.com"
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false

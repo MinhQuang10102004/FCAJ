@@ -11,11 +11,11 @@ chapter: false
 
 
 ### Student Information:
-&emsp; **Full Name:** Trinh Truong An
+&emsp; **Full Name:** Nguyễn Minh Quang
 
-&emsp; **Phone Number:** 0857486245
+&emsp; **Phone Number:** 0981769312
 
-&emsp; **Email:** trinhtruongan2004@gmail.com
+&emsp; **Email:** quangminh10102004@gmail.com
 
 &emsp; **University:** HCMC University of Technology (HUTECH)
 
@@ -29,7 +29,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 17/04/2026 to 10/07/2026
 
-![Your profile picture](/images/TruongAn.jpg)
+![Your profile picture](/images/MinhQuang.jpg)
 
 ### Report Content
 

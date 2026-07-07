@@ -7,11 +7,11 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Trịnh Trường An
+&emsp; **Họ và tên:** Nguyễn Minh Quang
 
-&emsp; **Số điện thoại:** 0857486245
+&emsp; **Số điện thoại:** 0981769312
 
-&emsp; **Email:** trinhtruongan2004@gmail.com
+&emsp; **Email:** quangminh10102004@gmail.com
 
 &emsp; **Trường:** Đại học Công nghệ TPHCM (HUTECH)
 
@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 17/04/2026 đến ngày 10/07/2026
 
-![Ảnh đại diện của bạn](/images/TruongAn.jpg)
+![Ảnh đại diện của bạn](/images/MinhQuang.jpg)
 
 
 
