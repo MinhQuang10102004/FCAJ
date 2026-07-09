@@ -7,8 +7,6 @@ pre: " <b> 4.2. </b> "
 ---
 
 
-
-
 ### Mục Đích Của Sự Kiện
 
 - **Cập nhật công nghệ tiên tiến:** Tiếp cận các xu hướng công nghệ đám mây hiện đại, tối ưu hóa hệ thống CDN và tăng cường bảo mật hạ tầng doanh nghiệp.
