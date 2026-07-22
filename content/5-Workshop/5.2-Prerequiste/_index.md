@@ -1,6 +1,6 @@
 ---
-title : "Prerequiste"
-date : 2026-06-30 
+title : "Prepare backend code"
+date: 2026-06-30
 weight : 2 
 chapter : false
 pre : " <b> 5.2. </b> "
@@ -16,7 +16,7 @@ In this step, you package the backend source code and upload it to Amazon S3. Cl
 2. Move to the backend folder (Example):
 
 ```bash
-cd "D:\FCAJ quang\backend"
+cd "C:\Users\Sieu chu nhiem\Desktop\aws-serverless-event-portal\backend"
 ```
 
 3. Install dependencies:

@@ -1,9 +1,9 @@
 ---
-title : "Test the Interface Endpoint"
-date : 2026-06-30
+title : "Enable static website hosting"
+date: 2026-06-30
 weight : 3
 chapter : false
-pre : " <b> 5.4.3 </b> "
+pre : " <b> 5.4.3. </b> "
 ---
 
 #### Enable website hosting

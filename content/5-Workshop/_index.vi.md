@@ -7,44 +7,29 @@ pre: " <b> 5. </b> "
 ---
 
 
-#### Checklist kiểm tra
 
-Sau khi hoàn tất triển khai, cần kiểm tra hệ thống Event Portal hoạt động đầy đủ từ frontend đến backend.
+# Triển khai AWS Serverless Event Portal bằng CloudFormation
 
-#### 1. Trạng thái backend stack
+#### Tổng quan
 
-Mở AWS CloudFormation và xác nhận stack `EventApp-Backend-System` đang ở trạng thái **CREATE_COMPLETE**.
+Workshop này hướng dẫn triển khai nhanh dự án **AWS Serverless Event Portal** bằng **Infrastructure as Code (IaC)** thông qua **AWS CloudFormation**. Thay vì tạo thủ công từng database, Lambda function, API Gateway, Cognito resource và S3 bucket, ta sử dụng file `template.yaml` như một bản vẽ kiến trúc.
 
-![CloudFormation stack hoàn tất](/images/5-Workshop/event-portal/04-cloudformation-complete.png)
+CloudFormation sẽ đọc bản vẽ này và tự động tạo các tài nguyên backend. Sau khi backend hoàn tất, ta lấy các thông số API và Cognito trong phần Outputs, cấu hình frontend, rồi host website tĩnh bằng Amazon S3.
 
-#### 2. Backend outputs
+#### Các dịch vụ AWS chính
 
-Mở tab **Outputs** và xác nhận có các giá trị sau:
+- **Amazon S3**: Lưu trữ file backend đã đóng gói và host frontend website.
+- **AWS CloudFormation**: Triển khai backend system từ file `template.yaml`.
+- **AWS Lambda**: Chạy serverless backend business logic.
+- **Amazon API Gateway**: Cung cấp REST APIs cho frontend.
+- **Amazon DynamoDB**: Lưu trữ dữ liệu của ứng dụng.
+- **Amazon Cognito**: Cung cấp tài nguyên xác thực người dùng.
 
-- **ApiUrl**
-- **UserPoolId**
-- **UserPoolClientId**
-- **FrontendBucketName**
+#### Nội dung
 
-Các outputs này cho thấy backend resources và frontend bucket đã được tạo thành công.
-
-#### 3. S3 frontend hosting
-
-Mở frontend S3 bucket và kiểm tra:
-
-- Block Public Access đã được tắt cho bucket này.
-- Bucket policy cho phép `s3:GetObject` đối với website files.
-- Static website hosting đã được bật.
-- Bucket website endpoint đã có thể sử dụng.
-
-![Website endpoint](/images/5-Workshop/event-portal/07-copy-website-endpoint.png)
-
-#### 4. Frontend files
-
-Xác nhận toàn bộ file trong thư mục `dist` của frontend đã được upload thành công lên frontend bucket.
-
-![Frontend upload hoàn tất](/images/5-Workshop/event-portal/08-upload-frontend-files.png)
-
-#### Kết quả
-
-Khi các bước kiểm tra hoàn tất, project đã được triển khai với frontend tĩnh trên S3 và serverless backend được tạo bằng CloudFormation.
+1. [Tổng quan workshop](5.1-Workshop-overview/)
+2. [Chuẩn bị backend code và upload lên S3](5.2-Prerequiste/)
+3. [Triển khai backend bằng CloudFormation](5.3-S3-vpc/)
+4. [Triển khai frontend bằng Amazon S3](5.4-S3-onprem/)
+5. [Kiểm tra kết quả triển khai](5.5-Policy/)
+6. [Dọn dẹp tài nguyên](5.6-Cleanup/)

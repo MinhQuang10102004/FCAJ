@@ -1,9 +1,9 @@
 ---
-title : "Tạo một Gateway Endpoint"
-date : 2026-06-30 
+title : "Cập nhật template.yaml"
+date: 2026-06-30
 weight : 1
 chapter : false
-pre : " <b> 5.3.1 </b> "
+pre : " <b> 5.3.1. </b> "
 ---
 
 #### Mục đích

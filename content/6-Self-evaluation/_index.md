@@ -1,6 +1,6 @@
 ---
 title: "Self-Assessment"
-date: 2024-01-01
+date: 2026-07-01
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
@@ -8,7 +8,7 @@ pre: " <b> 6. </b> "
 
 
 
-During my internship at **First Cloud Journey (FCJ)** from **April 17, 2026** to **July 10, 2026**, I had the opportunity to learn, practice, and apply Cloud Computing knowledge to a real-world environment.  
+During my internship at **First Cloud Journey (FCJ)** from **April 13, 2026** to **July 3, 2026**, I had the opportunity to learn, practice, and apply Cloud Computing knowledge to a real-world environment.  
 I participated in **an intensive AWS training program and directly designed and deployed the infrastructure for a real AWS project**, through which I significantly improved my skills in **Cloud system administration, troubleshooting, teamwork, and technical documentation**.  
 
 In terms of work ethic, I always strived to complete tasks well, complied with workplace regulations, and actively engaged with colleagues to improve work efficiency.

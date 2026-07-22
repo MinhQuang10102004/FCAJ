@@ -1,9 +1,9 @@
 ---
-title : "Create a gateway endpoint"
-date : 2026-06-30 
+title : "Update template.yaml"
+date: 2026-06-30
 weight : 1
 chapter : false
-pre : " <b> 5.3.1 </b> "
+pre : " <b> 5.3.1. </b> "
 ---
 
 #### Purpose

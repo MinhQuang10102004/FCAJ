@@ -1,7 +1,7 @@
 ---
-title : "Các bước chuẩn bị"
-date : 2026-06-30 
-weight : 2
+title : "Chuẩn bị backend code"
+date: 2026-06-30
+weight : 2 
 chapter : false
 pre : " <b> 5.2. </b> "
 ---
@@ -16,7 +16,7 @@ pre : " <b> 5.2. </b> "
 2. Di chuyển vào thư mục backend (Ví dụ):
 
 ```bash
-cd "D:\FCAJ quang\aws-serverless-event-portal\backend"
+cd "C:\Users\Sieu chu nhiem\Desktop\aws-serverless-event-portal\backend"
 ```
 
 3. Cài đặt dependencies:

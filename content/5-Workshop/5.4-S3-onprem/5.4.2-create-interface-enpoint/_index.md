@@ -1,9 +1,9 @@
 ---
-title : "Create an S3 Interface endpoint"
-date : 2026-06-30
+title : "Configure S3 bucket permissions"
+date: 2026-06-30
 weight : 2
 chapter : false
-pre : " <b> 5.4.2 </b> "
+pre : " <b> 5.4.2. </b> "
 ---
 
 #### Disable Block Public Access

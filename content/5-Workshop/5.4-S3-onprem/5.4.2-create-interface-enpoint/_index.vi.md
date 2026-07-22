@@ -1,9 +1,9 @@
 ---
-title : "Tạo một S3 Interface endpoint"
-date : 2026-06-30
+title : "Cấu hình quyền cho S3 bucket"
+date: 2026-06-30
 weight : 2
 chapter : false
-pre : " <b> 5.4.2 </b> "
+pre : " <b> 5.4.2. </b> "
 ---
 
 #### Tắt Block Public Access

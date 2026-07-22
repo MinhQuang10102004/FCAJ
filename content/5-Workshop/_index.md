@@ -6,44 +6,29 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-#### Verification checklist
 
-After completing the deployment, verify that the Event Portal system works end to end.
+# Deploy AWS Serverless Event Portal with CloudFormation
 
-#### 1. Backend stack status
+#### Overview
 
-Open AWS CloudFormation and confirm that the stack `EventApp-Backend-System` is in **CREATE_COMPLETE** status.
+This workshop guides you through deploying an **AWS Serverless Event Portal** quickly by using **Infrastructure as Code (IaC)** with **AWS CloudFormation**. Instead of manually creating each database, Lambda function, API Gateway, Cognito resource, and S3 bucket, you use a `template.yaml` file as the architecture blueprint.
 
-![CloudFormation stack complete](/images/5-Workshop/event-portal/04-cloudformation-complete.png)
+CloudFormation reads this blueprint and provisions the backend resources automatically. After the backend is created, you collect the API and Cognito outputs, configure the frontend, and host the static website on Amazon S3.
 
-#### 2. Backend outputs
+#### Main AWS services
 
-Open the **Outputs** tab and confirm that the following values exist:
+- **Amazon S3**: Stores the packaged backend code and hosts the frontend website.
+- **AWS CloudFormation**: Provisions the backend system from the `template.yaml` file.
+- **AWS Lambda**: Runs serverless backend business logic.
+- **Amazon API Gateway**: Exposes REST APIs for the frontend.
+- **Amazon DynamoDB**: Stores application data.
+- **Amazon Cognito**: Provides authentication resources for users.
 
-- **ApiUrl**
-- **UserPoolId**
-- **UserPoolClientId**
-- **FrontendBucketName**
+#### Content
 
-These outputs prove that the backend resources and frontend bucket were created successfully.
-
-#### 3. S3 frontend hosting
-
-Open the frontend S3 bucket and confirm that:
-
-- Block Public Access is disabled for this bucket.
-- Bucket policy allows `s3:GetObject` for website files.
-- Static website hosting is enabled.
-- The bucket website endpoint is available.
-
-![Website endpoint](/images/5-Workshop/event-portal/07-copy-website-endpoint.png)
-
-#### 4. Frontend files
-
-Confirm that all files from the frontend `dist` folder were uploaded successfully to the frontend bucket.
-
-![Frontend upload completed](/images/5-Workshop/event-portal/08-upload-frontend-files.png)
-
-#### Result
-
-When these checks are complete, the project is deployed with a static frontend on S3 and a serverless backend created by CloudFormation.
+1. [Workshop overview](5.1-Workshop-overview/)
+2. [Prepare backend code and upload to S3](5.2-Prerequiste/)
+3. [Deploy backend with CloudFormation](5.3-S3-vpc/)
+4. [Deploy frontend with Amazon S3](5.4-S3-onprem/)
+5. [Verify deployment result](5.5-Policy/)
+6. [Clean up resources](5.6-Cleanup/)

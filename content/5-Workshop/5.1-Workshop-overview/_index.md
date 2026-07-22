@@ -1,6 +1,6 @@
 ---
-title : "Introduction"
-date : 2026-06-30 
+title : "Workshop overview"
+date: 2026-06-30
 weight : 1 
 chapter : false
 pre : " <b> 5.1. </b> "

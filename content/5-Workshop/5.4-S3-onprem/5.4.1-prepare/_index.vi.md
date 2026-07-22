@@ -1,9 +1,9 @@
 ---
-title : "Chuẩn bị tài nguyên"
-date : 2026-06-30
+title : "Cấu hình frontend ở local"
+date: 2026-06-30
 weight : 1
 chapter : false
-pre : " <b> 5.4.1 </b> "
+pre : " <b> 5.4.1. </b> "
 ---
 
 #### Tạo file môi trường
@@ -23,7 +23,7 @@ VITE_COGNITO_CLIENT_ID=abc123xyz456
 Mở Terminal và di chuyển vào thư mục frontend (Ví dụ):
 
 ```bash
-cd "D:\FCAJ quang\aws-serverless-event-portal\frontend"
+cd "C:\Users\Sieu chu nhiem\Desktop\aws-serverless-event-portal\frontend"
 ```
 
 Cài đặt dependencies:
