@@ -1,31 +1,49 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-06-30
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+#### Verification checklist
 
-#### Overview
+After completing the deployment, verify that the Event Portal system works end to end.
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+#### 1. Backend stack status
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+Open AWS CloudFormation and confirm that the stack `EventApp-Backend-System` is in **CREATE_COMPLETE** status.
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+![CloudFormation stack complete](/images/5-Workshop/event-portal/04-cloudformation-complete.png)
 
-#### Content
+#### 2. Backend outputs
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+Open the **Outputs** tab and confirm that the following values exist:
+
+- **ApiUrl**
+- **UserPoolId**
+- **UserPoolClientId**
+- **FrontendBucketName**
+
+These outputs prove that the backend resources and frontend bucket were created successfully.
+
+#### 3. S3 frontend hosting
+
+Open the frontend S3 bucket and confirm that:
+
+- Block Public Access is disabled for this bucket.
+- Bucket policy allows `s3:GetObject` for website files.
+- Static website hosting is enabled.
+- The bucket website endpoint is available.
+
+![Website endpoint](/images/5-Workshop/event-portal/07-copy-website-endpoint.png)
+
+#### 4. Frontend files
+
+Confirm that all files from the frontend `dist` folder were uploaded successfully to the frontend bucket.
+
+![Frontend upload completed](/images/5-Workshop/event-portal/08-upload-frontend-files.png)
+
+#### Result
+
+When these checks are complete, the project is deployed with a static frontend on S3 and a serverless backend created by CloudFormation.

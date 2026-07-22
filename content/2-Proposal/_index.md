@@ -1,110 +1,86 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-06-30
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+# AWS Serverless Event Management Portal 
+## Comprehensive Serverless Solution for Event Registration and Management
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+### 1. Executive Summary  
+The AWS Serverless Event Management Portal is a comprehensive event management solution designed with a 100% serverless architecture on AWS. The system provides a web portal that allows users to register for events, join waitlists, check in via QR code, receive personalized event recommendations, and submit post-event reviews. By fully leveraging the AWS Free Tier (Always Free & 12 Months Free), this solution offers high performance and enterprise-grade security while keeping the monthly operating costs close to $0.
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+### 2. Problem Statement  
+*Current Issues*  
+Traditional event management systems incur continuous server hosting costs (e.g., EC2, RDS) even when idle. They lack the elasticity to scale rapidly during traffic spikes (like ticket sales launches) and often struggle with automated ticket check-ins and waitlist integrations.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+*Proposed Solution*  
+Build an Event-Driven Architecture utilizing AWS core services. The static web interface (React/Vite) is delivered via Amazon S3 and CloudFront. Backend logic and APIs are handled by Amazon API Gateway connected to AWS Lambda, which queries data from Amazon DynamoDB (using Single-Table Design). User authentication is delegated to Amazon Cognito, offloading server and security management overhead.
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+*Benefits and ROI*  
+The solution delivers a professional platform featuring 12 API endpoints, integrated QR check-in, event recommendations, and robust security. Thanks to the pay-as-you-go model and AWS Free Tier optimization, monthly costs remain effectively at $0 for typical usage. Automating manual workflows and enabling instant deployment via CloudFormation/SAM significantly increases productivity and accelerates return on investment.
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+### 3. Solution Architecture  
+The system operates on an **Event-Driven Architecture**, provisioning computing resources only when requested.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+![Architecture](/images/event_portal_architecture.jpg)
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+*Core AWS Services*  
+- **Amazon S3 & CloudFront**: Host and distribute the static web frontend.  
+- **Amazon Cognito**: Manage users, distinguish between Client/Admin roles, and issue JWT Tokens.  
+- **Amazon API Gateway**: REST API front door handling request routing and JWT validation.  
+- **AWS Lambda**: Execute backend business logic (12 functions written in Node.js/TypeScript).  
+- **Amazon DynamoDB**: NoSQL database optimized with Single-Table Design for performance.  
+- **Amazon CloudWatch**: Monitor metrics, store logs, and trigger alarms.  
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+*Basic Data Flow*  
+1. The user visits the domain and downloads static assets from S3 via CloudFront.
+2. The user authenticates via Cognito to receive a JWT Token.
+3. API requests are sent to API Gateway with the token.
+4. API Gateway verifies the token and triggers the appropriate Lambda function.
+5. Lambda reads/writes data in DynamoDB and returns the response to the frontend.
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+### 4. Technical Implementation  
+The project is divided into Backend and Frontend components, both designed for automated or semi-automated deployment.
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+*Backend (AWS SAM/CloudFormation)*  
+- **Stack**: Node.js/TypeScript.
+- **Features**: 12 Lambda functions supporting registration, waitlist, QR check-in, recommendations, and .ics export.
+- **Database**: Single-Table Design with 2 GSIs supporting 17 entity types, leveraging DynamoDB Streams to eventually synchronize remaining ticket counts.
+- **Deployment**: Code is packaged and deployed using AWS CloudFormation (`template.yaml`) to automatically provision the entire backend infrastructure.
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+*Frontend (Vite/React)*  
+- **UI/UX**: Built with Vite/React, featuring Protected Routes, Waitlist UI, User Profile, QR Check-in Page, and Review/Rating Components.
+- **Deployment**: Compiled into static files (HTML, CSS, JS) and uploaded to an Amazon S3 bucket configured for Static Website Hosting.
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+### 5. Roadmap & Milestones  
+The project was executed and completed over 4 weeks:
+- **Week 1**: Foundation setup, DynamoDB table creation, basic APIs, and Frontend Protected Routes.  
+- **Week 2**: Event registration flow, Cognito integration, Waitlist UI, and User Profile.  
+- **Week 3**: Admin event management, QR Check-in scanner simulation, and Review/Rating system.  
+- **Week 4**: Advanced features (Event recommendations, .ics calendar export, Member lists) and CloudFormation optimization.
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+### 6. Budget Estimation  
+Architected to maximize the AWS Free Tier:  
+- **AWS Lambda**: 1M requests/month, 400,000 GB-seconds -> $0  
+- **Amazon DynamoDB**: 25 GB storage, 25 RCU/WCU -> $0  
+- **Amazon CloudWatch**: 5 GB logs, 10 alarms -> $0  
+- **Amazon S3**: 5 GB static storage -> $0  
+- **Amazon Cognito**: Up to 50,000 Monthly Active Users -> $0  
+- **Amazon API Gateway**: Billed after 12 months (or quota exceeded) at ~$3.50/1M requests.  
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+*Estimated Monthly Cost (for typical startup traffic)*: **~ $0**.
 
-Total: $0.7/month, $8.40/12 months
+### 7. Risk Assessment  
+*Risk Matrix & Mitigation Strategies*  
+- **Lambda Cold Starts**:  
+  - *Mitigation*: Keep Lambda deployment packages small and re-use DynamoDB connection pools.  
+- **Database Throttling**:  
+  - *Mitigation*: Enable Auto Scaling for DynamoDB or switch to On-Demand billing if traffic patterns are highly unpredictable.  
+- **Unexpected Billing Overshoots**:  
+  - *Mitigation*: Configure CloudWatch Billing Alarms to trigger email alerts if costs exceed $10.
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
-
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
-
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
-
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
-
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+### 8. Expected Outcomes  
+An Enterprise-Grade, production-ready event management system capable of handling high loads. The platform smoothly supports the entire workflow—from event creation and ticket registration to physical check-ins—ensuring an excellent user experience while minimizing infrastructure maintenance and costs.

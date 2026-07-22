@@ -1,29 +1,50 @@
 ---
 title: "Workshop"
-date: 2026-06-20
+date: 2026-06-30
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+#### Checklist kiểm tra
 
-#### Tổng quan
+Sau khi hoàn tất triển khai, cần kiểm tra hệ thống Event Portal hoạt động đầy đủ từ frontend đến backend.
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+#### 1. Trạng thái backend stack
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+Mở AWS CloudFormation và xác nhận stack `EventApp-Backend-System` đang ở trạng thái **CREATE_COMPLETE**.
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+![CloudFormation stack hoàn tất](/images/5-Workshop/event-portal/04-cloudformation-complete.png)
 
-#### Nội dung
+#### 2. Backend outputs
 
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+Mở tab **Outputs** và xác nhận có các giá trị sau:
+
+- **ApiUrl**
+- **UserPoolId**
+- **UserPoolClientId**
+- **FrontendBucketName**
+
+Các outputs này cho thấy backend resources và frontend bucket đã được tạo thành công.
+
+#### 3. S3 frontend hosting
+
+Mở frontend S3 bucket và kiểm tra:
+
+- Block Public Access đã được tắt cho bucket này.
+- Bucket policy cho phép `s3:GetObject` đối với website files.
+- Static website hosting đã được bật.
+- Bucket website endpoint đã có thể sử dụng.
+
+![Website endpoint](/images/5-Workshop/event-portal/07-copy-website-endpoint.png)
+
+#### 4. Frontend files
+
+Xác nhận toàn bộ file trong thư mục `dist` của frontend đã được upload thành công lên frontend bucket.
+
+![Frontend upload hoàn tất](/images/5-Workshop/event-portal/08-upload-frontend-files.png)
+
+#### Kết quả
+
+Khi các bước kiểm tra hoàn tất, project đã được triển khai với frontend tĩnh trên S3 và serverless backend được tạo bằng CloudFormation.
