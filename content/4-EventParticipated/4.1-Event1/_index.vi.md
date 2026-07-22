@@ -61,3 +61,6 @@ pre: " <b> 4.1. </b> "
 - Hiểu được cơ chế hoạt động của Dopamine để tự tạo động lực học tập AWS mỗi ngày mà không bị chán nản.
 - Biết cách tối ưu hóa câu lệnh (Prompt) khi sử dụng AI, cũng như hình dung được một kiến trúc Serverless thực tế kết hợp AI trên AWS (S3, API Gateway, Lambda, Bedrock).
 - Nhận ra tầm quan trọng của việc hiểu sâu bản chất vấn đề (hỏi "Why" nhiều lần) thay vì chỉ học vẹt công cụ. Thái độ và sự liêm chính là chìa khóa để tiến xa trong nghề nghiệp.
+
+### Hình ảnh sự kiện
+![FCAJ Community Day 2026](MinhQuang.jpg)

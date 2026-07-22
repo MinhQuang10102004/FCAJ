@@ -61,3 +61,6 @@ pre: " <b> 4.1. </b> "
 - Understood the dopamine mechanism to self-motivate daily AWS study sessions without feeling bored or overwhelmed.
 - Learned how to optimize prompts when using AI and visualized a real-world Serverless AI architecture on AWS (S3, API Gateway, Lambda, Bedrock).
 - Realized the importance of deeply understanding the root of a problem (asking "Why" repeatedly) rather than just superficially learning tools. Attitude and integrity are the keys to advancing in this career.
+
+### Event Pictures
+![FCAJ Community Day 2026](MinhQuang.jpg)
