@@ -20,9 +20,20 @@ pre: " <b> 4. </b> "
 > * Việc liệt kê này giúp thể hiện rõ sự tham gia thực tế của bạn, cũng như các kỹ năng mềm và kinh nghiệm bạn đã tích lũy qua từng sự kiện.
 
 
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+Trong quá trình thực tập, em đã tham gia các sự kiện tiêu biểu, với mỗi sự kiện là một trải nghiệm đáng nhớ mang lại kiến thức công nghệ hiện đại, bài học thực chiến bổ ích và mở rộng kết nối cộng đồng.
 
 ### [Event 1](4.1-Event1/)
+&emsp;**Tên sự kiện:** FCAJ Community Day 2026
+
+&emsp;**Thời gian:** 08:30 - 12:00 ngày 09/05/2026
+
+&emsp;**Địa điểm:** Tòa nhà Bitexco Financial Tower, 2 Đường Hải Triều, Bến Nghé, Quận 1, Thành phố Hồ Chí Minh, Việt Nam
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự 
+
+---
+
+### [Event 2](4.2-Event2/)
 &emsp;**Tên sự kiện:** AWS Community Day 2026
 
 &emsp;**Thời gian:** 08:30 - 12:00 ngày 23/05/2026
@@ -31,14 +42,26 @@ Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự 
 
+---
 
-
-### [Event 2](4.2-Event2/)
+### [Event 3](4.3-Event3/)
 &emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
 
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
+&emsp;**Thời gian:** 09:00 ngày 01/07/2026
 
 &emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự 
+
+---
+
+### [Event 4](4.4-Event4/)
+&emsp;**Tên sự kiện:** FCAJ x Agentic AI Build Week: Show Up. Build. Pitch. WIN!
+
+&emsp;**Thời gian:** Ngày 25/07/2026
+
+&emsp;**Địa điểm:** Trực tiếp & Trực tuyến (FCAJ Community / AWS Study Group)
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự / Thí sinh Hackathon 24h
+ 
 
